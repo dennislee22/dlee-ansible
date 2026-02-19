@@ -5,8 +5,6 @@
   gather_facts: false
 
   vars:
-    # It is safer to pass this as an extra var or use a vault, 
-    # but defined here for your immediate use:
     api_key: "60fd1490e291acecca79acd452b562339d6d40b9d0088b46fb9a466e7c3c141a.eb4533efbed6aee82303fbdc76446ea4bef38aff6e0b62b265a84645453bc58f"
     api_url: "https://cmlwb1.apps.dlee155.cldr.example/api/v2/projects"
 
@@ -15,7 +13,7 @@
       ansible.builtin.uri:
         url: "{{ api_url }}"
         method: POST
-        validate_certs: false  # Equivalent to -k in curl
+        validate_certs: false
         headers:
           Authorization: "Bearer {{ api_key }}"
           Content-Type: "application/json"
@@ -28,6 +26,6 @@
         status_code: [200, 201] # Expecting Success or Created
       register: api_response
 
-    - name: Display API response (equivalent to jq)
+    - name: Display API response
       ansible.builtin.debug:
         var: api_response.json
